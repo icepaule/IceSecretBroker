@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(//etc/secret-run/**)",
+      "Edit(//etc/secret-run/**)"
+    ]
+  }
+}
