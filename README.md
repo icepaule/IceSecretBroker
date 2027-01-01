@@ -12,6 +12,37 @@ flowchart LR
   F --> A
 ```
 
+## Einblicke
+
+### secret-run im Einsatz
+![secret-run im Einsatz](docs/img/secret-run.png)
+
+Echte Ausgabe des Skripts gegen ein nachgestelltes Infisical. Das letzte Beispiel zeigt die Grenze: Abgeleitetes wie die Länge wird nicht maskiert.
+
+## Datenfluss
+
+```mermaid
+sequenceDiagram
+  participant A as KI-Agent
+  participant S as secret-run
+  participant I as Infisical
+  participant C as Befehl
+  participant Z as Zielsystem
+  A->>S: -e SSHPASS=NAME -- sshpass -e ssh ...
+  S->>I: Anmeldung mit Machine Identity
+  I-->>S: kurzlebiges Zugriffstoken
+  S->>I: Secrets des Projekts abrufen
+  I-->>S: Namen und Werte
+  S->>C: Start, Wert nur in Umgebung oder stdin
+  C->>Z: Anmeldung
+  Z-->>C: Ergebnis
+  C-->>S: stdout und stderr
+  S->>S: Werte durch *** ersetzen
+  S-->>A: maskierte Ausgabe und Exit-Code
+```
+
+Der Agent kennt nur den Namen des Secrets. Der Wert steht weder im Aufruf noch in der Antwort.
+
 ## Benutzung
 ```sh
 secret-run list                                  # nur Namen und Beschreibung
